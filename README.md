@@ -34,3 +34,8 @@ cargo doc --open
 
 - Elouan TISSIER
 - Tom HUBERT
+
+## Utilisation de l'IA
+
+- Pages HTML + CSS créées par Claude Code
+- Retours sur la qualité du code, générés par Claude Code
