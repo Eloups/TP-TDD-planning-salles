@@ -1,6 +1,8 @@
 mod database;
 mod entities;
+mod handlers;
 mod router;
+mod services;
 
 use database::Database;
 
