@@ -97,7 +97,7 @@ mod tests {
     }
 
     #[test]
-    fn creation_with_zero_peron_failure_test() {
+    fn creation_with_zero_person_failure_test() {
         // Arrange
         let room_name = String::from("create booking for 0 person");
         let room_max_capacity = 9;

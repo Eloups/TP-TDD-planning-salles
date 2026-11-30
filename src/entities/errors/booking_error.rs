@@ -17,10 +17,10 @@ impl Display for BookingError {
                 write!(f, "PositiveNumberError : {}", error.to_string())
             }
             Self::TooManyPeopleError => {
-                write!(f, "Number of people can't exceed the room's max capcity")
+                write!(f, "Number of people can't exceed the room's max capacity")
             }
             Self::StartDateError => {
-                write!(f, "Start date cannot be after en date")
+                write!(f, "Start date cannot be after end date")
             }
             Self::DurationError => {
                 write!(f, "Duration is too short")
@@ -50,12 +50,12 @@ mod tests {
     }
 
     #[test]
-    fn empty_name_error_to_string_test() {
+    fn too_many_people_error_to_string_test() {
         let error = BookingError::TooManyPeopleError;
 
         assert_eq!(
             error.to_string(),
-            "Number of people can't exceed the room's max capcity"
+            "Number of people can't exceed the room's max capacity"
         );
     }
 
@@ -63,7 +63,7 @@ mod tests {
     fn start_date_error_to_string_test() {
         let error = BookingError::StartDateError;
 
-        assert_eq!(error.to_string(), "Start date cannot be after en date");
+        assert_eq!(error.to_string(), "Start date cannot be after end date");
     }
 
     #[test]

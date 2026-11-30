@@ -38,7 +38,7 @@ impl Room {
         Ok(())
     }
 
-    /// Setter for the room name
+    /// Setter for the room max capacity
     pub fn set_max_capacity(&mut self, max_capacity: u32) -> Result<(), RoomError> {
         self.max_capacity = PositiveNumber::new(max_capacity)?;
         Ok(())
