@@ -62,10 +62,7 @@ impl Booking {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::entities::{
-        errors::booking_error::BookingError,
-        types::errors::positive_number_error::PositiveNumberError,
-    };
+    use crate::entities::types::errors::positive_number_error::PositiveNumberError;
 
     #[test]
     fn create_booking_test() {
@@ -100,7 +97,7 @@ mod tests {
     }
 
     #[test]
-    fn creation_with_0_peron_failure_test() {
+    fn creation_with_zero_peron_failure_test() {
         // Arrange
         let room_name = String::from("create booking for 0 person");
         let room_max_capacity = 9;
@@ -228,7 +225,6 @@ mod tests {
         // Assert
         assert!(booking.is_err());
         assert_eq!(booking.unwrap_err(), BookingError::DurationError);
-        // TODO fail si start > end
     }
 
     #[test]
