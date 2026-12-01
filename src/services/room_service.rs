@@ -37,7 +37,10 @@ pub async fn update(
     get(database, id).await?;
 
     let bookings = database.bookings().find_by_room(id).await?;
-    if bookings.iter().any(|booking| booking.nb_people > max_capacity) {
+    if bookings
+        .iter()
+        .any(|booking| booking.nb_people > max_capacity)
+    {
         return Err(ServiceError::CapacityBelowBookings);
     }
 
@@ -78,7 +81,9 @@ mod tests {
     async fn create_room_test() {
         let database = database().await;
 
-        let record = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let record = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
 
         assert_eq!(record.room.get_name(), "Salle A");
         assert_eq!(record.room.get_max_capacity().get(), 10);
@@ -97,7 +102,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn create_room_with_0_capacity_failure_test() {
+    async fn create_room_with_zero_capacity_failure_test() {
         let database = database().await;
 
         let result = create(&database, String::from("Salle A"), 0).await;
@@ -111,7 +116,9 @@ mod tests {
     #[tokio::test]
     async fn get_room_test() {
         let database = database().await;
-        let created = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let created = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
 
         let found = get(&database, created.id).await.unwrap();
 
@@ -130,7 +137,9 @@ mod tests {
     #[tokio::test]
     async fn list_rooms_test() {
         let database = database().await;
-        let first = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let first = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
         let second = create(&database, String::from("Salle B"), 5).await.unwrap();
 
         let rooms = list(&database).await.unwrap();
@@ -141,7 +150,9 @@ mod tests {
     #[tokio::test]
     async fn update_room_test() {
         let database = database().await;
-        let created = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let created = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
 
         let updated = update(&database, created.id, String::from("Salle B"), 20)
             .await
@@ -163,7 +174,9 @@ mod tests {
     #[tokio::test]
     async fn update_room_with_invalid_data_failure_test() {
         let database = database().await;
-        let created = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let created = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
 
         let result = update(&database, created.id, String::new(), 10).await;
 
@@ -176,10 +189,17 @@ mod tests {
     #[tokio::test]
     async fn update_room_capacity_below_booking_failure_test() {
         let database = database().await;
-        let created = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let created = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
         database
             .bookings()
-            .insert(created.id, dt("2026-12-01 09:00"), dt("2026-12-01 10:00"), 8)
+            .insert(
+                created.id,
+                dt("2026-12-01 09:00"),
+                dt("2026-12-01 10:00"),
+                8,
+            )
             .await
             .unwrap();
 
@@ -191,10 +211,17 @@ mod tests {
     #[tokio::test]
     async fn update_room_capacity_equal_to_booking_test() {
         let database = database().await;
-        let created = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let created = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
         database
             .bookings()
-            .insert(created.id, dt("2026-12-01 09:00"), dt("2026-12-01 10:00"), 8)
+            .insert(
+                created.id,
+                dt("2026-12-01 09:00"),
+                dt("2026-12-01 10:00"),
+                8,
+            )
             .await
             .unwrap();
 
@@ -206,7 +233,9 @@ mod tests {
     #[tokio::test]
     async fn delete_room_test() {
         let database = database().await;
-        let created = create(&database, String::from("Salle A"), 10).await.unwrap();
+        let created = create(&database, String::from("Salle A"), 10)
+            .await
+            .unwrap();
 
         delete(&database, created.id).await.unwrap();
 
