@@ -65,12 +65,15 @@ mod tests {
 
     #[tokio::test]
     async fn send_returns_status_and_empty_body_test() {
-        let (app, _) = test_app().await;
+        let (app, database) = test_app().await;
 
-        let (status, body) = send(&app, Method::GET, "/salles", None).await;
+        let room = crate::services::room_service::create(&database, String::from("Salle A"), 4)
+            .await
+            .unwrap();
 
-        // Stub handler, to be replaced by the real implementation
-        assert_eq!(status, StatusCode::NOT_IMPLEMENTED);
+        let (status, body) = send(&app, Method::DELETE, &format!("/salles/{}", room.id), None).await;
+
+        assert_eq!(status, StatusCode::NO_CONTENT);
         assert_eq!(body, Value::Null);
     }
 
@@ -87,7 +90,7 @@ mod tests {
     async fn send_with_json_body_test() {
         let (app, _) = test_app().await;
 
-        let (status, _) = send(
+        let (status, body) = send(
             &app,
             Method::POST,
             "/salles",
@@ -95,6 +98,7 @@ mod tests {
         )
         .await;
 
-        assert_eq!(status, StatusCode::NOT_IMPLEMENTED);
+        assert_eq!(status, StatusCode::CREATED);
+        assert_eq!(body["name"], "Salle A");
     }
 }
