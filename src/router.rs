@@ -4,6 +4,7 @@ use axum::{
 };
 
 use crate::database::Database;
+use crate::front;
 use crate::handlers::{bookings, rooms};
 
 /// Construit le router de l'application.
@@ -25,5 +26,6 @@ pub fn app(database: Database) -> Router {
             "/reservations",
             post(bookings::create_booking).get(bookings::list_bookings_by_day),
         )
+        .merge(front::routes())
         .with_state(database)
 }

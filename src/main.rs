@@ -1,5 +1,6 @@
 mod database;
 mod entities;
+mod front;
 mod handlers;
 mod router;
 mod services;
