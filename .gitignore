@@ -2,3 +2,4 @@
 .vscode
 /data/*.db
 /data/*.db-*
+/mutants.out*
