@@ -14,7 +14,7 @@ impl Display for BookingError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::PositiveNumberError(error) => {
-                write!(f, "PositiveNumberError : {}", error.to_string())
+                write!(f, "PositiveNumberError : {}", error)
             }
             Self::TooManyPeopleError => {
                 write!(f, "Number of people can't exceed the room's max capacity")

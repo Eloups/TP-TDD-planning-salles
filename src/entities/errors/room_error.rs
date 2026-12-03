@@ -12,7 +12,7 @@ impl Display for RoomError {
         match self {
             Self::EmptyNameError => write!(f, "Name cannot be an empty string"),
             Self::PositiveNumberError(error) => {
-                write!(f, "PositiveNumberError : {}", error.to_string())
+                write!(f, "PositiveNumberError : {}", error)
             }
         }
     }

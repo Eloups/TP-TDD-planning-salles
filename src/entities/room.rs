@@ -65,7 +65,7 @@ mod tests {
         assert_eq!(
             room.unwrap(),
             Room {
-                name: name,
+                name,
                 max_capacity: PositiveNumber::new(max_capacity).unwrap()
             }
         );
@@ -186,7 +186,7 @@ mod tests {
         let new_max_capacity = 1;
 
         // Act
-        let result = room.set_max_capacity(new_max_capacity.clone());
+        let result = room.set_max_capacity(new_max_capacity);
 
         // Assert
         assert!(result.is_ok());

@@ -38,6 +38,12 @@ impl Database {
         Self::init(pool).await
     }
 
+    /// Closes every connection of the pool
+    pub async fn close(&self) {
+        self.pool.close().await;
+    }
+
+    #[cfg(test)]
     /// Opens a in-memory database for testing.
     pub async fn in_memory() -> Result<Self, DatabaseError> {
         let options = SqliteConnectOptions::new()
